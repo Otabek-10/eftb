@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coin do'koni - eFootball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/donate.css" />
+  </head>
+  <body>
+    <div id="toast"></div>
+    <div class="app">
+      <header>
+        <div class="logo">Donat<small>COIN DO'KONI</small></div>
+        <nav class="tabs">
+          <a href="index.html">Pack</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="rating.html">Reyting</a>
+          <a href="donate.html" class="on">Donat</a>
+        </nav>
+        <div class="hud"><span id="userSlot" class="userslot"></span></div>
+      </header>
+
+      <section class="dn-hero">
+        <h1>Coin <em>do'koni</em></h1>
+        <p>Summani tanlang va to'lovni tasdiqlang. Coinlar darhol hisobingizga qo'shiladi va Pack hamda Quiz sahifalarida ishlaydi.</p>
+        <ul class="why" id="why"></ul>
+        <div class="rate">
+          <span><b>1 000</b> so'm = <b>200</b> coin</span>
+          <span>50 000+ so'm: <b>+10%</b> bonus</span>
+          <span>100 000+ so'm: <b>+20%</b> bonus</span>
+        </div>
+      </section>
+
+      <section class="dn-card" id="flow">
+        <div class="steps" id="steps">
+          <span class="on">1. Summa</span><span>2. To'lov</span><span>3. Tayyor</span>
+        </div>
+
+        <div class="pane" id="p1">
+          <h2>Summani tanlang</h2>
+          <div class="amounts" id="amounts"></div>
+          <label class="custom">Boshqa summa (so'm)
+            <input id="custom" type="number" inputmode="numeric" min="1000" step="1000" placeholder="masalan: 15000" />
+          </label>
+          <div class="get" id="get1"></div>
+          <div class="err" id="err1"></div>
+          <button class="btn-main b1" id="to2" type="button">Davom etish</button>
+        </div>
+
+        <div class="pane" id="p2" hidden>
+          <h2>To'lovni tasdiqlang</h2>
+          <div class="sum" id="sum"></div>
+          <div class="get" id="get2"></div>
+          <div class="methods" id="methods"></div>
+          <div class="acts"><button class="btn-main b10" id="pay" type="button">To'lash</button></div>
+          <button class="back" id="back2" type="button">Orqaga</button>
+        </div>
+
+        <div class="pane thanks" id="p3" hidden>
+          <div class="heart">&#9829;</div>
+          <h2 id="thx">Rahmat!</h2>
+          <p id="thxp"></p>
+          <div class="acts">
+            <a class="btn-main b1" href="index.html">Pack ochish</a>
+            <button class="btn-main ghost" id="again" type="button">Yana xarid</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="fine">Bu o'yin ichidagi coin. Hech qanday pul yechilmaydi.</p>
+
+      <section class="hist" id="histBox" hidden>
+        <h3>Oxirgi xaridlar</h3>
+        <ul id="hist"></ul>
+      </section>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/donate.js"></script>
+  </body>
+</html>

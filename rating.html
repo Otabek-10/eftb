@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reyting - eFootball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/rating.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="logo">Reyting<small>TOP O'YINCHILAR</small></div>
+        <nav class="tabs">
+          <a href="index.html">Pack</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="rating.html" class="on">Reyting</a>
+          <a href="donate.html">Donat</a>
+        </nav>
+        <div class="hud"><span id="userSlot" class="userslot"></span></div>
+      </header>
+
+      <section class="rt-hero">
+        <h1>Kim <em>eng kuchli?</em></h1>
+        <p>Pack ochib va quiz o'ynab XP to'plang, darajangiz va o'rningiz oshadi.</p>
+      </section>
+
+      <div class="me-card" id="me"></div>
+
+      <div class="sorts" id="sorts"></div>
+
+      <div class="state" id="state"></div>
+      <div class="podium" id="podium"></div>
+      <div class="board" id="board"></div>
+
+      <p class="rt-note" id="rtNote"></p>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/rating.js"></script>
+  </body>
+</html>

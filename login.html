@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kirish - eFootball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="logo">eFootball<small>PACK &amp; QUIZ</small></div>
+      </header>
+
+      <main class="auth-wrap">
+        <section class="auth-side">
+          <h1>Kartalar yig'.<br />Bilimingni sina.<br /><em>Reytingda yuqoriga chiq.</em></h1>
+          <ul class="perks">
+            <li><b>1000 coin</b> boshlang'ich sovg'a</li>
+            <li>Pack ochib <b>afsonaviy kartalar</b> yig'ing</li>
+            <li>Quiz o'ynab <b>coin va XP</b> toping</li>
+            <li>Reytingda boshqalar bilan <b>solishtiring</b></li>
+          </ul>
+        </section>
+
+        <section class="auth-card">
+          <div class="auth-tabs">
+            <button type="button" class="on" data-m="login">Kirish</button>
+            <button type="button" data-m="signup">Akkaunt ochish</button>
+          </div>
+          <h2 id="authTitle">Qaytganingizdan xursandmiz</h2>
+          <p class="sub" id="authSub">Foydalanuvchi nomi va parolingizni kiriting.</p>
+
+          <form id="form" novalidate>
+            <label>Foydalanuvchi nomi
+              <input id="un" type="text" autocomplete="username" maxlength="16" placeholder="masalan: gol_kral" autocapitalize="none" spellcheck="false" />
+            </label>
+            <label>Parol
+              <input id="pw" type="password" autocomplete="current-password" placeholder="Kamida 6 ta belgi" />
+            </label>
+            <label id="pw2Row" hidden>Parolni takrorlang
+              <input id="pw2" type="password" autocomplete="new-password" placeholder="Parolni qayta yozing" />
+            </label>
+            <div class="err" id="err" role="alert"></div>
+            <button class="btn-main b1 wide" type="submit" id="go">Kirish</button>
+          </form>
+
+          <div class="known" id="known" hidden>
+            <span>Shu qurilmadagi akkauntlar:</span>
+            <div class="known-list" id="knownList"></div>
+          </div>
+          <p class="note" id="mode"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

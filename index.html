@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eFootball Pack Opening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700;800&family=Oswald:wght@500;700&family=Poppins:wght@500;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/pack.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <canvas id="fx"></canvas>
+    <div id="flash"></div>
+    <div id="banner"><p>YANGI AFSONA</p><h2></h2></div>
+    <div id="toast"></div>
+
+    <div class="app">
+      <header>
+        <div class="logo">eFootball<small>PACK OPENING</small></div>
+        <nav class="tabs">
+          <a href="index.html" class="on">Pack</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="rating.html">Reyting</a>
+          <a href="donate.html">Donat</a>
+        </nav>
+        <div class="hud">
+          <a class="chip btn" id="earn" href="quiz.html" style="display:none">Coin topish: Quiz</a>
+          <div class="chip coins" id="coinChip"><span class="coin"></span><b id="coins">0</b></div>
+          <button class="chip btn" id="colBtn">Kolleksiya <span id="colMini">0/0</span></button>
+          <button class="chip btn" id="snd" title="Ovoz">Ovoz: yoq</button>
+          <span id="userSlot" class="userslot"></span>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat"><span>Ochilgan packlar</span><b id="sPacks">0</b></div>
+        <div class="stat"><span>Jami kartalar</span><b id="sCards">0</b></div>
+        <div class="stat"><span>Legendlar</span><b class="g" id="sLeg">0</b></div>
+        <div class="stat"><span>Eng yaxshi karta</span><b id="sBest">-</b></div>
+      </section>
+
+      <main class="stage" id="stage">
+        <div class="rays" id="rays"></div>
+        <div class="pack-wrap" id="packWrap">
+          <div class="pack">
+            <div class="x" id="packX">x1</div>
+            <div class="ball">eF</div>
+            <div class="title">PREMIUM<i>PLAYER PACK</i></div>
+            <div class="foil"></div>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </main>
+
+      <div class="controls">
+        <button class="btn-main b1" id="b1">100 <span class="coin"></span> 1x <kbd>1</kbd></button>
+        <button class="btn-main b10" id="b10">900 <span class="coin"></span> 10x <kbd>2</kbd></button>
+        <button class="btn-main reveal" id="reveal">Hammasini och <kbd>Space</kbd></button>
+      </div>
+      <footer>Legend 3% · Epic 12% · Rare 35% · Common 50% &nbsp;|&nbsp; 10x pack kamida bitta Epic kafolatlaydi<br />Coin tugadimi? <a href="quiz.html" style="color:var(--accent)">Quiz o'ynab</a> coin toping</footer>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="sheet">
+        <div class="sheet-h">
+          <h3>Kolleksiya <span id="colTxt"></span></h3>
+          <div style="display:flex;gap:8px">
+            <button class="small-btn" id="close">Yopish</button>
+          </div>
+        </div>
+        <div class="prog"><i id="progBar"></i></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/players.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

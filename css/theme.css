@@ -1,0 +1,127 @@
+/* Umumiy dizayn: Pack va Quiz sahifalari uchun */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#c6ff3d;--accent2:#19e6a1;--gold:#ffc83d;
+  --bg0:#04100b;--bg1:#0a1f16;
+  --panel:rgba(255,255,255,.055);--line:rgba(198,255,61,.18);
+  --ink:#eaf6ee;--mute:#86a998;
+}
+html,body{min-height:100%}
+html{background:#04100b}
+body{
+  font-family:"Manrope",sans-serif;color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(198,255,61,.15),transparent 60%),
+    radial-gradient(800px 600px at -10% 12%,rgba(25,230,161,.11),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 90px,transparent 90px 180px),
+    linear-gradient(180deg,var(--bg1),var(--bg0)) fixed;
+}
+/* Maydon chiziqlari */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 52%,transparent 0 158px,rgba(198,255,61,.075) 159px 161px,transparent 162px),
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(198,255,61,.055) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px));
+}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.logo{
+  font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.4rem;letter-spacing:4px;line-height:.9;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff 5%,var(--accent) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(198,255,61,.35));
+}
+.logo small{display:block;font-family:"Manrope",sans-serif;font-size:.56rem;letter-spacing:.55em;color:var(--mute);-webkit-text-fill-color:var(--mute);font-weight:800;margin-top:7px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.tabs a{padding:9px 24px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.tabs a:hover{color:#fff}
+.tabs a.on{background:var(--accent);color:#06210f;box-shadow:0 0 24px rgba(198,255,61,.45)}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:800;cursor:default;font-size:.85rem}
+.chip.btn{cursor:pointer;transition:.2s}
+.chip.btn:hover{background:rgba(198,255,61,.14);transform:translateY(-2px)}
+.chip.coins b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.6rem;line-height:1;color:var(--gold);letter-spacing:1.5px;min-width:3ch;text-align:right}
+.coin{display:inline-block;flex:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 50%,#a8700b);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 0 10px rgba(245,197,66,.6)}
+.bump{animation:bump .45s}
+@keyframes bump{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* tugmalar */
+.btn-main{
+  position:relative;padding:15px 30px;border:none;border-radius:14px;cursor:pointer;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;overflow:hidden;
+  transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s,opacity .2s;
+}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);transition:.7s}
+.btn-main:hover::after{transform:translateX(120%)}
+.btn-main:hover{transform:translateY(-4px)}
+.btn-main:active{transform:scale(.97)}
+.btn-main[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.b1{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06210f;box-shadow:0 10px 30px -8px rgba(198,255,61,.55)}
+.b10{background:linear-gradient(135deg,#ffc83d,#ff7a18);color:#2a1200;box-shadow:0 10px 30px -8px rgba(255,150,30,.6)}
+.reveal{background:#fff;color:#06210f;box-shadow:0 10px 30px -8px rgba(255,255,255,.4)}
+.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+kbd{font-family:"Manrope",sans-serif;font-size:.62rem;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.25);color:inherit;opacity:.8}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;z-index:80;background:rgba(8,22,16,.96);border:1px solid var(--line);padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:.35s;pointer-events:none;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Pack sahifasi ustidan qo'llanadi ===== */
+.stat{border-radius:18px;border-color:var(--line)}
+.stat span{color:var(--mute);font-weight:800}
+.stat b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:1.5px}
+.stat b.g{color:var(--gold)}
+footer{color:var(--mute)!important}
+.sheet{background:linear-gradient(180deg,#0e2a1e,#07140e);border-color:var(--line)}
+.sheet-h h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2rem}
+.prog i{background:linear-gradient(90deg,var(--accent2),var(--accent),var(--gold))}
+.small-btn{border-color:var(--line)}
+.back-ring,.pack .title{color:var(--accent)}
+.back-ring{border-color:var(--accent)}
+
+/* To'liq ko'rinadigan ismlar (karta ichida) */
+.avatar{top:37%;width:6.6em;height:6.6em;margin:-3.3em 0 0 -3.3em}
+.avatar span{font-size:2.6em}
+.plate{
+  display:flex;align-items:center;justify-content:center;white-space:normal;overflow:visible;word-break:break-word;
+  line-height:1.15;min-height:2.7em;padding:.4em .45em;font-size:.82em;bottom:1.9em;text-wrap:balance;
+}
+.plate.long{font-size:.7em;padding:.4em .45em}
+.plate.xlong{font-size:.62em;padding:.4em .45em}
+
+/* Kolleksiya: ism kartadan tashqarida, to'liq o'qiladi */
+.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:22px 12px!important}
+.grid .card-wrap{--cw:116px!important}
+.col-item{display:flex;flex-direction:column;align-items:center;gap:.65em;width:100%}
+.col-item .cap{font-size:.74rem;font-weight:800;text-align:center;line-height:1.2;color:#dff0e5;max-width:130px;overflow-wrap:anywhere}
+.col-item.locked .cap{opacity:.4}
+
+@media(max-width:760px){
+  .tabs{order:3;width:100%;justify-content:center}
+  .tabs a{flex:1;text-align:center;padding:10px 12px}
+  .logo{font-size:2rem}
+}
+@media(max-width:640px){
+  .grid .card-wrap{--cw:108px!important}
+  .btn-main{padding:14px 20px;font-size:.74rem}
+}
+
+/* Nurlar telefon ekranidan chiqib ketmasin */
+.stage{overflow-x:clip}
+html{overflow-x:hidden}
+
+/* Akkaunt: foydalanuvchi chipi va avatar */
+#earn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06210f;border:none;text-decoration:none}
+.userslot{display:contents}
+.chip.user{text-decoration:none;gap:10px;padding:5px 14px 5px 5px}
+.chip.user .un{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.user .lv{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.1em;color:#06210f;background:var(--accent);padding:3px 8px;border-radius:99px}
+.av{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;font-style:normal;font-weight:800;font-size:.9rem;color:#fff;text-transform:uppercase}
+.av.big{width:48px;height:48px;border-radius:14px;font-size:1.3rem}
+.av.xl{width:58px;height:58px;border-radius:16px;font-size:1.6rem}
+@media(max-width:640px){.chip.user .un{max-width:84px}}

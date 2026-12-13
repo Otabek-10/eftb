@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+  </head>
+  <body>
+    <canvas id="fx"></canvas>
+    <div id="toast"></div>
+
+    <div class="app">
+      <header>
+        <div class="logo">Football<small>QUIZ</small></div>
+        <nav class="tabs">
+          <a href="index.html">Pack</a>
+          <a href="quiz.html" class="on">Quiz</a>
+          <a href="rating.html">Reyting</a>
+          <a href="donate.html">Donat</a>
+        </nav>
+        <div class="hud">
+          <div class="chip coins" id="coinChip"><span class="coin"></span><b id="coins">0</b></div>
+          <button class="chip btn" id="snd">Ovoz: yoq</button>
+          <span id="userSlot" class="userslot"></span>
+        </div>
+      </header>
+
+      <!-- LOBBY -->
+      <section id="lobby" class="view on">
+        <div class="hero">
+          <h1>Bilimingni sina,<br /><em>coin top</em></h1>
+          <p id="heroP"></p>
+        </div>
+        <div class="levels" id="levels"></div>
+
+        <div class="qstats">
+          <div class="qs"><span>O'ynalgan raund</span><b id="stPlayed">0</b></div>
+          <div class="qs"><span>Aniqlik</span><b id="stAcc">0%</b></div>
+          <div class="qs"><span>Eng uzun seriya</span><b id="stStreak">0</b></div>
+          <div class="qs"><span>Topilgan coin</span><b class="g" id="stEarned">0</b></div>
+        </div>
+
+        <div class="howto">
+          <b>Qanday ishlaydi:</b> har raundda 10 ta savol. To'g'ri javob uchun coin olasiz. Javobni
+          vaqtning yarmi qolmasidan bersangiz <b>tezlik bonusi</b>, ketma-ket 3 ta va undan ko'p
+          to'g'ri javobga <b>seriya bonusi</b>, 10/10 uchun <b>mukammal bonus</b> beriladi.
+          Qiyin savollarda tanga ko'proq. Yutgan coinlaringiz <b>Pack</b> sahifasida ham ishlaydi.
+          Tugmalar: <b>1-4</b> yoki <b>A-D</b> javob, <b>Enter</b> keyingisi.
+        </div>
+      </section>
+
+      <!-- O'YIN -->
+      <section id="game" class="view">
+        <div class="game">
+          <div class="g-top">
+            <div class="g-meta"><span class="badge" id="lvBadge"></span><b id="qNum">1/10</b></div>
+            <div class="live">
+              <span class="pill fire" id="streakPill" style="display:none">Seriya <b id="streakN">0</b></span>
+              <span class="pill">Raundda <b id="liveNet">+0</b></span>
+            </div>
+          </div>
+          <div class="dots" id="dots"></div>
+          <div class="timer">
+            <div class="tbar"><i id="timeBar"></i></div>
+            <b id="timeTxt">20</b>
+          </div>
+
+          <div class="qcard" id="qcard">
+            <h2 id="qText"></h2>
+            <div class="opts" id="opts"></div>
+            <div class="fb" id="fb"></div>
+          </div>
+
+          <div class="g-bottom">
+            <button class="ll" id="ll50">50/50 <em>30</em></button>
+            <button class="ll" id="llSkip">Savolni almashtir <em>40</em></button>
+            <span class="sp"></span>
+            <button class="quit" id="quit">Chiqish</button>
+            <button class="btn-main b1" id="next">Keyingisi <kbd>Enter</kbd></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NATIJA -->
+      <section id="result" class="view">
+        <div class="res">
+          <p class="res-kick" id="resKick"></p>
+          <h2 class="res-rank" id="resRank"></h2>
+          <div class="res-score"><b id="resScore">0</b><span id="resOf">/10</span></div>
+          <div class="res-coins"><span class="coin"></span><b id="resNet">+0</b></div>
+          <ul class="rows" id="resRows"></ul>
+          <details class="wrong" id="resWrong">
+            <summary>Xato javoblar</summary>
+            <ol id="wrongList"></ol>
+          </details>
+          <div class="res-actions">
+            <button class="btn-main b1" id="again">Yana o'ynash</button>
+            <button class="btn-main ghost" id="toLobby">Darajalar</button>
+            <a class="btn-main b10" href="index.html">Pack ochish</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>
