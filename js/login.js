@@ -6,7 +6,7 @@
   Auth.eye($("#pw")); Auth.eye($("#pw2"));
   $("#mode").textContent = Auth.online
     ? "Onlayn rejim: akkauntingiz boshqa qurilmalarda ham ishlaydi."
-    : "Lokal rejim: akkaunt faqat shu brauzerda saqlanadi (js/config.js ni to'ldirsangiz, onlayn bo'ladi).";
+    : "Lokal rejim: akkaunt faqat shu brauzerda saqlanadi. Hamma qurilmada ishlashi uchun serverni ulang (SOZLASH.md).";
 
   const TEXT = {
     login: { title: "Qaytganingizdan xursandmiz", sub: "Foydalanuvchi nomi va parolingizni kiriting.", btn: "Kirish" },

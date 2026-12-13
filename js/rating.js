@@ -44,7 +44,7 @@
     renderSorts();
     $("#rtNote").textContent = Auth.online
       ? "Reyting barcha onlayn o'yinchilar o'rtasida. Eng yaxshi 100 tasi ko'rsatiladi."
-      : "Server ulanmagan (lokal rejim): reytingda faqat shu qurilmadagi akkauntlar bor. Hamma o'yinchilar uchun js/config.js ga Firebase kalitlarini yozing.";
+      : "Server ulanmagan (lokal rejim): reytingda faqat shu qurilmadagi akkauntlar bor. Hamma o'yinchilar bir-birini ko'rishi uchun serverni ulang (SOZLASH.md).";
     state("Yuklanmoqda...");
     let data;
     try { data = await Auth.board(sort); }

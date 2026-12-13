@@ -1,6 +1,6 @@
 /* Akkaunt tizimi. Hamma sahifalar ulanadi.
-   Onlayn rejim (js/config.js to'ldirilgan): akkaunt, coin, kolleksiya, XP serverda saqlanadi.
-   Lokal rejim (config bo'sh): hammasi shu brauzerning localStorage'ida. */
+   Onlayn rejim (Vercel serveri /api/ef yoki Firebase): akkaunt, coin, kolleksiya, XP serverda saqlanadi.
+   Lokal rejim (server yo'q): hammasi shu brauzerning localStorage'ida. */
 (() => {
   "use strict";
   const AK = "ef.accounts", SK = "ef.session";
@@ -44,6 +44,8 @@
     if (["EMAIL_NOT_FOUND", "INVALID_PASSWORD", "INVALID_LOGIN_CREDENTIALS"].includes(c)) return "Nom yoki parol noto'g'ri";
     if (c === "TOO_MANY_ATTEMPTS_TRY_LATER") return "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring";
     if (c === "OPERATION_NOT_ALLOWED") return "Firebase'da Email/Parol orqali kirish yoqilmagan (SOZLASH.md)";
+    if (c === "INVALID_TOKEN") return "Sessiya tugagan. Chiqib, qayta kiring";
+    if (c === "SUSPICIOUS") return "XP juda tez oshdi, server rad etdi";
     if (c === "PERMISSION_DENIED") return "Server ruxsat bermadi. Firestore qoidalarini tekshiring (SOZLASH.md)";
     if (/api key/i.test(m)) return "Firebase kaliti noto'g'ri (js/config.js)";
     return "Xatolik: " + (m || c || "noma'lum");

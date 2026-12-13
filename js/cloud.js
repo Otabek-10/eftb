@@ -3,7 +3,8 @@
 (() => {
   "use strict";
   const C = (window.EF_CONFIG && window.EF_CONFIG.firebase) || {};
-  const enabled = !!(C.apiKey && C.projectId);
+  const fbOn = !!(C.apiKey && C.projectId);
+  const API = (window.EF_CONFIG && window.EF_CONFIG.apiBase) || "/api/ef";
   const H = {
     auth: C.authHost || "https://identitytoolkit.googleapis.com",
     token: C.tokenHost || "https://securetoken.googleapis.com",
@@ -98,5 +99,54 @@
     return (r || []).filter((x) => x.document).map((x) => plain(x.document));
   }
 
-  window.Cloud = { enabled, signUp, signIn, changePw, del, fresh, get, set, create, top };
+  const fb = { signUp, signIn, changePw, del, fresh, get, set, create, top };
+
+  /* ---------- Vercel API (Redis) rejimi: Firebase bilan bir xil interfeys ---------- */
+  function apiProbe() {
+    if (!/^https?:$/.test(location.protocol)) return false;
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem("ef.api") || "null"); } catch {}
+    const save = (ok) => { try { localStorage.setItem("ef.api", JSON.stringify({ ok, t: Date.now() })); } catch {} };
+    if (c && c.ok) { // ishonamiz, orqada tekshiramiz
+      fetch(API + "?a=ping", { cache: "no-store" }).then((r) => r.json()).then((j) => save(!!(j && j.ok))).catch(() => {});
+      return true;
+    }
+    if (c && Date.now() - c.t < 60000) return false;
+    let ok = false;
+    try {
+      const x = new XMLHttpRequest();
+      x.open("GET", API + "?a=ping", false);
+      x.send();
+      ok = x.status === 200 && JSON.parse(x.responseText).ok === true;
+    } catch {}
+    save(ok);
+    return ok;
+  }
+  const mode = fbOn ? "firebase" : apiProbe() ? "api" : "";
+  const enabled = !!mode;
+
+  async function call(a, body = {}, keepalive) {
+    return req(API, { method: "POST", headers: JSONH, body: JSON.stringify({ a, ...body }), keepalive: !!keepalive });
+  }
+  const FAR = 3650 * 24 * 3600 * 1000;
+  const nameOf = (email) => String(email).split("@")[0];
+  const sess = (r) => ({ uid: r.uid, idToken: r.idToken, refresh: "", exp: Date.now() + FAR });
+  const docId = (p) => { const [col, id] = String(p).split("/"); return { col, id }; };
+  const api = {
+    signUp: (email, pw) => call("signup", { name: nameOf(email), pw }).then(sess),
+    signIn: (email, pw) => call("login", { name: nameOf(email), pw }).then(sess),
+    changePw: (t, pw) => call("changepw", { t, pw }).then(sess),
+    del: (t) => call("del", { t }),
+    fresh: async (s) => s.idToken,
+    async get(path, t) {
+      const { col, id } = docId(path);
+      if (col === "names") return (await call("getname", { n: id })).doc;
+      return (await call("get", { col, id, t })).doc;
+    },
+    set(path, obj, t, keep) { const { col, id } = docId(path); return call("put", { col, id, data: obj, t }, keep); },
+    create(col, id, obj, t) { return call("setname", { name: obj.name, t }); },
+    async top(col, field, limit) { return (await call("top", { field, limit })).docs; },
+  };
+
+  window.Cloud = Object.assign({ enabled, mode }, mode === "api" ? api : fb);
 })();
