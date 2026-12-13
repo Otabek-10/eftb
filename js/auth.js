@@ -171,6 +171,25 @@
     acc.last = Date.now(); write(AK, a); setSession(k);
     return { ok: true };
   }
+  async function changePassword(oldPw, newPw) {
+    const k = id(), a = accounts();
+    if (!k) return { ok: false, err: "Avval kiring" };
+    if (String(newPw || "").length < MIN_PW) return { ok: false, err: `Yangi parol kamida ${MIN_PW} ta belgi bo'lsin` };
+    if (newPw === oldPw) return { ok: false, err: "Yangi parol eskisidan farq qilsin" };
+    const acc = a[k];
+    if (online) {
+      try {
+        const s = await Cloud.signIn(k + "@efootball.app", oldPw); // eski parolni tekshirish
+        const n = await Cloud.changePw(s.idToken, newPw);
+        acc.cloud = { uid: n.uid || s.uid, idToken: n.idToken, refresh: n.refresh, exp: n.exp };
+        write(AK, a);
+        return { ok: true };
+      } catch (e) { return { ok: false, err: cloudErr(e) }; }
+    }
+    if (acc.hash !== (await hashPw(acc.name, oldPw))) return { ok: false, err: "Hozirgi parol noto'g'ri" };
+    acc.hash = await hashPw(acc.name, newPw);
+    return write(AK, a) ? { ok: true } : { ok: false, err: "Brauzer ma'lumot saqlashga ruxsat bermadi" };
+  }
   async function logout() {
     try { await Promise.race([flush(false), sleep(1500)]); } catch {}
     try { localStorage.removeItem(SK); } catch {}
@@ -231,12 +250,29 @@
     i.className = "av " + cls; i.textContent = String(name).charAt(0); i.style.background = avatarBg(name);
     return i;
   }
+  /* Parol maydoniga "ko'rsatish / yashirish" tugmasi */
+  function eye(input) {
+    if (!input || input.dataset.eye) return;
+    input.dataset.eye = "1";
+    const box = document.createElement("span");
+    box.className = "pwbox";
+    input.parentNode.insertBefore(box, input);
+    box.appendChild(input);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "eye"; b.textContent = "Ko'rsat"; b.setAttribute("aria-label", "Parolni ko'rsatish");
+    b.onclick = () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.textContent = show ? "Yashir" : "Ko'rsat";
+    };
+    box.appendChild(b);
+  }
   function mountUser(sel) {
     const el = document.querySelector(sel), u = user();
     if (!el || !u) return;
     touch();
     const a = document.createElement("a");
-    a.className = "chip user"; a.href = "rating.html"; a.title = "Reyting";
+    a.className = "chip user"; a.href = "profile.html"; a.title = "Profil";
     const un = document.createElement("span"); un.className = "un"; un.textContent = u.name;
     const lv = document.createElement("em"); lv.className = "lv"; lv.textContent = level(u.xp || 0) + " LVL";
     a.append(avatar(u.name), un, lv);
@@ -247,7 +283,7 @@
   }
 
   window.Auth = {
-    START_COINS, MIN_PW, online, user, key, signup, login, logout, names, addXP, level, progress,
+    START_COINS, MIN_PW, online, user, key, signup, login, logout, changePassword, eye, names, addXP, level, progress,
     board, avatar, avatarBg, ago, mountUser, ready, push,
   };
 })();

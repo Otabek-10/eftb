@@ -60,6 +60,7 @@
   });
   const signUp = (email, password) => idt("signUp", { email, password, returnSecureToken: true }).then(session);
   const signIn = (email, password) => idt("signInWithPassword", { email, password, returnSecureToken: true }).then(session);
+  const changePw = (idToken, password) => idt("update", { idToken, password, returnSecureToken: true }).then(session);
   const del = (idToken) => idt("delete", { idToken });
   async function fresh(s) {
     if (s.exp > Date.now()) return s.idToken;
@@ -97,5 +98,5 @@
     return (r || []).filter((x) => x.document).map((x) => plain(x.document));
   }
 
-  window.Cloud = { enabled, signUp, signIn, del, fresh, get, set, create, top };
+  window.Cloud = { enabled, signUp, signIn, changePw, del, fresh, get, set, create, top };
 })();

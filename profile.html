@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil - eFootball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+  </head>
+  <body>
+    <div id="toast"></div>
+    <div class="app">
+      <header>
+        <div class="logo">Profil<small>AKKAUNT</small></div>
+        <nav class="tabs">
+          <a href="index.html">Pack</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="rating.html">Reyting</a>
+          <a href="donate.html">Donat</a>
+        </nav>
+        <div class="hud"><span id="userSlot" class="userslot"></span></div>
+      </header>
+
+      <section class="pf-head" id="head"></section>
+
+      <section class="pf-grid" id="stats"></section>
+
+      <div class="pf-cols">
+        <section class="pf-card">
+          <h2>Parolni o'zgartirish</h2>
+          <p class="sub">Eski parolni kiriting, so'ng yangisini tanlang. "Ko'rsat" tugmasi yozganingizni ko'rsatadi.</p>
+          <form id="pwForm" novalidate>
+            <label>Hozirgi parol<input id="old" type="password" autocomplete="current-password" /></label>
+            <label>Yangi parol<input id="new1" type="password" autocomplete="new-password" placeholder="Kamida 6 ta belgi" /></label>
+            <label>Yangi parolni takrorlang<input id="new2" type="password" autocomplete="new-password" /></label>
+            <div class="msg" id="msg" role="alert"></div>
+            <button class="btn-main b1" id="save" type="submit">Saqlash</button>
+          </form>
+        </section>
+
+        <section class="pf-card">
+          <h2>Akkaunt</h2>
+          <dl class="info" id="info"></dl>
+          <p class="sub">Foydalanuvchi nomini o'zgartirib bo'lmaydi, chunki akkauntingiz shu nom bilan bog'langan.</p>
+          <button class="btn-main ghost" id="logout" type="button">Akkauntdan chiqish</button>
+        </section>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/cloud.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/players.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>
